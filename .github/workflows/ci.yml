@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Exercises match solutions
+        run: python3 tools/make_exercises.py --check
+      - name: Format
+        run: cargo fmt --all --check
+      # Exercises are unfinished on purpose, so they are only type-checked.
+      - name: Clippy (solutions and Recall)
+        run: cargo clippy --workspace --all-targets --exclude 'ch??' -- -D warnings
+      - name: Test (solutions and Recall)
+        run: cargo test --workspace --exclude 'ch??'
+      - name: Exercises compile
+        run: cargo check -p 'ch??' --lib
+      - name: Flashcards parse
+        run: for f in cards/*.tsv; do cargo run -q -p recall-cli -- list "$f" > /dev/null; done
+
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: mdbook@0.5
+      - name: Build
+        run: mdbook build book
+      - name: Test code samples
+        run: mdbook test book
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: book/book
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [code, book]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

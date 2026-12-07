@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 2
+Are `let` bindings mutable by default?	No; add `mut` to allow changes	rust ch02
+What is shadowing?	Declaring a new variable with the same name, possibly a new type	rust ch02
+Default integer and float types	i32 and f64	rust ch02
+How do you convert a u32 to f64?	With `as`: `x as f64` (no implicit conversion)	rust ch02
+What happens on integer overflow in a debug build?	A panic	rust ch02
+Tuple vs array	Tuple: fixed count, mixed types. Array: fixed count, one type	rust ch02
+Why can you write `let x = if c { 1 } else { 2 };`?	`if` is an expression; both branches must have the same type	rust ch02
+`1..5` vs `1..=5`	1..5 excludes 5; 1..=5 includes it	rust ch02
+What does a function with no return type return?	`()`, the unit type	rust ch02

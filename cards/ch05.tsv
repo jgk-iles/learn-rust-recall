@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 5
+Vec indexing `v[i]` vs `v.get(i)`	v[i] panics out of range; get returns Option	rust ch05
+What is `&[T]`?	A slice: a borrowed view of a run of elements	rust ch05
+`for x in &v` vs `for x in v`	The first borrows each item; the second consumes the Vec	rust ch05
+What is a closure?	An anonymous function that can capture variables around it: |x| x + 1	rust ch05
+Are iterators eager or lazy?	Lazy: nothing runs until a consumer like collect or count	rust ch05
+What does `collect` need to know?	The target collection type, via annotation or turbofish	rust ch05
+What does `enumerate` yield?	(index, item) pairs	rust ch05
+Idiom to count with a HashMap	*map.entry(key).or_insert(0) += 1	rust ch05
+HashMap vs BTreeMap	HashMap has no order; BTreeMap keeps keys sorted	rust ch05
