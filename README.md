@@ -18,6 +18,10 @@ cargo test -p ch01                              # exercises, until green
 cargo run -p recall-cli -- study cards/ch01.tsv # study the chapter's flashcards
 ```
 
+## Hosting
+
+The book is deployed to Vercel on every push to `main` (`vercel.json` downloads mdBook and serves `book/book`). Pull requests get preview deployments.
+
 ## Layout
 
 | Path | What |
