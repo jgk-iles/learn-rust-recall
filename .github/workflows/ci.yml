@@ -43,24 +43,3 @@ jobs:
         run: mdbook build book
       - name: Test code samples
         run: mdbook test book
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
-        with:
-          path: book/book
-
-  # Publishing needs GitHub Pages turned on (Settings > Pages > Source:
-  # GitHub Actions) and the repository variable PAGES_ENABLED set to true.
-  # Until then this job is skipped instead of failing.
-  deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
-    needs: [code, book]
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
