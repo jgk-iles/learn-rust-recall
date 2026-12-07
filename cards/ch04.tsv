@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 4
+What does `#[derive(Debug)]` give you?	Printing with {:?} without writing the code yourself	rust ch04
+`&self` vs `&mut self` vs `self` in a method	Borrow to read; borrow to change; take ownership	rust ch04
+What is an associated function?	A function in an impl without self, called as Type::name()	rust ch04
+Can enum variants carry data?	Yes, and each variant can carry different data	rust ch04
+Why is `match` exhaustiveness useful?	Adding a variant makes the compiler list every match to update	rust ch04
+What replaces null in Rust?	Option<T>: Some(value) or None	rust ch04
+When do you use `if let`?	When you only care about one pattern, e.g. Some(x)	rust ch04
+What is a match guard?	An extra `if` condition on an arm: `Some(r) if r.is_pass() =>`	rust ch04
+What does `matches!(x, Pattern)` return?	A bool: whether x fits the pattern	rust ch04

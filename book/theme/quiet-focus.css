@@ -1,0 +1,221 @@
+/* Quiet focus: the visual direction shared with Nexti.
+   Dark by default with an equal light theme, one indigo accent,
+   neutral surfaces that step lighter for depth. Fonts are bundled. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --qf-radius-s: 6px;
+  --qf-radius-m: 10px;
+  --qf-radius-l: 14px;
+  --qf-motion: 120ms;
+  --mono-font: "JetBrains Mono", ui-monospace, monospace;
+  --content-max-width: 760px;
+}
+
+/* Dark (mdBook's "coal" slot) */
+.coal {
+  --qf-base: #0F1115;
+  --qf-surface: #171A21;
+  --qf-raised: #1F232C;
+  --qf-line: #2A2F3A;
+  --qf-text: #ECEEF2;
+  --qf-muted: #A3AAB8;
+  --qf-accent: #8B97FF;
+  --qf-accent-soft: rgba(139, 151, 255, 0.14);
+  --qf-good: #6FCF97;
+  --qf-amber: #E9B44C;
+  --qf-red: #EF6F6C;
+
+  --bg: var(--qf-base);
+  --fg: var(--qf-text);
+  --sidebar-bg: var(--qf-surface);
+  --sidebar-fg: var(--qf-muted);
+  --sidebar-non-existant: #5B6170;
+  --sidebar-active: var(--qf-accent);
+  --sidebar-spacer: var(--qf-line);
+  --sidebar-header-border-color: var(--qf-line);
+  --scrollbar: var(--qf-line);
+  --icons: #6B7280;
+  --icons-hover: var(--qf-text);
+  --links: var(--qf-accent);
+  --inline-code-color: var(--qf-text);
+  --theme-popup-bg: var(--qf-raised);
+  --theme-popup-border: var(--qf-line);
+  --theme-hover: var(--qf-surface);
+  --quote-bg: var(--qf-surface);
+  --quote-border: var(--qf-line);
+  --warning-border: var(--qf-amber);
+  --table-border-color: var(--qf-line);
+  --table-header-bg: var(--qf-raised);
+  --table-alternate-bg: var(--qf-surface);
+  --searchbar-border-color: var(--qf-line);
+  --searchbar-bg: var(--qf-surface);
+  --searchbar-fg: var(--qf-text);
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: var(--qf-muted);
+  --searchresults-border-color: var(--qf-line);
+  --searchresults-li-bg: var(--qf-surface);
+  --search-mark-bg: var(--qf-accent-soft);
+  --footnote-highlight: var(--qf-accent);
+  --overlay-bg: rgba(15, 17, 21, 0.6);
+  --blockquote-note-color: var(--qf-accent);
+  --blockquote-tip-color: var(--qf-good);
+  --blockquote-important-color: var(--qf-accent);
+  --blockquote-warning-color: var(--qf-amber);
+  --blockquote-caution-color: var(--qf-red);
+  --color-scheme: dark;
+}
+
+/* Light */
+.light, html:not(.js) {
+  --qf-base: #F6F6F4;
+  --qf-surface: #FFFFFF;
+  --qf-raised: #EEEEEB;
+  --qf-line: #E2E2DE;
+  --qf-text: #17181C;
+  --qf-muted: #5A606C;
+  --qf-accent: #4C57D6;
+  --qf-accent-soft: rgba(76, 87, 214, 0.10);
+  --qf-good: #1E8E55;
+  --qf-amber: #B7791F;
+  --qf-red: #C53B38;
+
+  --bg: var(--qf-base);
+  --fg: var(--qf-text);
+  --sidebar-bg: var(--qf-surface);
+  --sidebar-fg: var(--qf-muted);
+  --sidebar-non-existant: #A0A4AC;
+  --sidebar-active: var(--qf-accent);
+  --sidebar-spacer: var(--qf-line);
+  --sidebar-header-border-color: var(--qf-line);
+  --scrollbar: var(--qf-line);
+  --icons: #9096A0;
+  --icons-hover: var(--qf-text);
+  --links: var(--qf-accent);
+  --inline-code-color: var(--qf-text);
+  --theme-popup-bg: var(--qf-surface);
+  --theme-popup-border: var(--qf-line);
+  --theme-hover: var(--qf-raised);
+  --quote-bg: var(--qf-surface);
+  --quote-border: var(--qf-line);
+  --warning-border: var(--qf-amber);
+  --table-border-color: var(--qf-line);
+  --table-header-bg: var(--qf-raised);
+  --table-alternate-bg: var(--qf-base);
+  --searchbar-border-color: var(--qf-line);
+  --searchbar-bg: var(--qf-surface);
+  --searchbar-fg: var(--qf-text);
+  --searchbar-shadow-color: transparent;
+  --searchresults-header-fg: var(--qf-muted);
+  --searchresults-border-color: var(--qf-line);
+  --searchresults-li-bg: var(--qf-surface);
+  --search-mark-bg: var(--qf-accent-soft);
+  --footnote-highlight: var(--qf-accent);
+  --overlay-bg: rgba(23, 24, 28, 0.25);
+  --blockquote-note-color: var(--qf-accent);
+  --blockquote-tip-color: var(--qf-good);
+  --blockquote-important-color: var(--qf-accent);
+  --blockquote-warning-color: var(--qf-amber);
+  --blockquote-caution-color: var(--qf-red);
+  --color-scheme: light;
+}
+
+/* Typography */
+html { font-family: "Inter", system-ui, sans-serif; }
+body { font-size: 1.7rem; line-height: 1.65; }
+.content { padding-block-end: 6rem; }
+.content main { max-width: var(--content-max-width); }
+.content h1, .content h2, .content h3 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.content h1 { font-size: 3.4rem; margin-block: 1.2em 0.6em; }
+.content h2 { font-size: 2.5rem; margin-block-start: 2em; }
+.content h3 { font-size: 2rem; }
+.content p, .content li { color: var(--fg); }
+.content a { text-decoration: none; border-bottom: 1px solid var(--qf-accent-soft); transition: border-color var(--qf-motion); }
+.content a:hover { border-bottom-color: var(--qf-accent); text-decoration: none; }
+.content .header:link, .content .header:visited { border-bottom: 0; }
+
+/* Code */
+code { font-family: var(--mono-font); font-size: 0.86em; }
+:not(pre) > code {
+  background: var(--qf-raised);
+  border: 1px solid var(--qf-line);
+  border-radius: var(--qf-radius-s);
+  padding: 0.1em 0.35em;
+}
+pre {
+  border: 1px solid var(--qf-line);
+  border-radius: var(--qf-radius-m);
+}
+pre > code.hljs, .hljs {
+  background: var(--qf-surface) !important;
+  color: var(--qf-text);
+  padding: 1.2rem 1.4rem;
+}
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: var(--qf-accent); }
+.hljs-string, .hljs-attr { color: var(--qf-good); }
+.hljs-number, .hljs-literal { color: var(--qf-amber); }
+.hljs-comment, .hljs-quote { color: var(--qf-muted); font-style: italic; }
+.hljs-title, .hljs-type, .hljs-title.class_, .hljs-title.function_ { color: var(--qf-text); font-weight: 600; }
+.hljs-meta, .hljs-symbol { color: var(--qf-muted); }
+
+/* Sidebar */
+.sidebar { font-size: 1.5rem; border-right: 1px solid var(--qf-line); }
+.chapter li.part-title { color: var(--qf-text); font-weight: 600; margin-block-start: 1.6em; letter-spacing: 0.02em; }
+.chapter li a { transition: color var(--qf-motion); }
+.menu-bar { border-bottom: 1px solid transparent; }
+.menu-title { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; }
+
+/* Tables and quotes */
+table { border-radius: var(--qf-radius-m); overflow: hidden; }
+blockquote { border-radius: var(--qf-radius-m); border-inline-start: 3px solid var(--qf-line); }
+
+/* Chapter blocks: <div class="goal">, <div class="exercise">, <div class="recall"> */
+.goal, .exercise, .recall-step {
+  border: 1px solid var(--qf-line);
+  border-radius: var(--qf-radius-l);
+  background: var(--qf-surface);
+  padding: 0.6rem 1.8rem;
+  margin-block: 2rem;
+}
+.goal { border-inline-start: 3px solid var(--qf-accent); }
+.exercise { border-inline-start: 3px solid var(--qf-good); }
+.recall-step { border-inline-start: 3px solid var(--qf-amber); }
+.goal > p:first-child, .exercise > p:first-child, .recall-step > p:first-child {
+  font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--qf-muted); margin-block-end: 0.4rem;
+}
+details { border: 1px solid var(--qf-line); border-radius: var(--qf-radius-m); padding: 0.4rem 1.2rem; margin-block: 1.2rem; background: var(--qf-surface); }
+details > summary { cursor: pointer; color: var(--qf-muted); }
+kbd { font-family: var(--mono-font); font-size: 0.8em; border: 1px solid var(--qf-line); border-bottom-width: 2px; border-radius: var(--qf-radius-s); padding: 0.05em 0.4em; background: var(--qf-raised); }

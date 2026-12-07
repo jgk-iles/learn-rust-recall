@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 3
+The three ownership rules	One owner per value; dropped when the owner leaves scope; ownership can move	rust ch03
+What happens to `a` after `let b = a;` when `a` is a String?	It is moved; using `a` is a compile error	rust ch03
+Which types are copied rather than moved?	Copy types: integers, floats, bool, char, and tuples of them	rust ch03
+How do you get an independent copy of a String?	`.clone()`	rust ch03
+The borrowing rule	Either many `&` references or exactly one `&mut`, never both at once	rust ch03
+When does a borrow end?	At the reference's last use, not the end of the block	rust ch03
+String vs &str	String owns growable text; &str borrows text owned elsewhere	rust ch03
+Which text type should a read-only parameter take?	&str: it accepts both &String and literals	rust ch03
+What does `'a` in `fn f<'a>(x: &'a str) -> &'a str` mean?	The result lives no longer than the input it borrows from	rust ch03

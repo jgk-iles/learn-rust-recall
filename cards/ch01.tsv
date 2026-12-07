@@ -1,0 +1,9 @@
+# Learn Rust by Building Recall, chapter 1
+Which tool installs and updates Rust toolchains?	rustup	rust ch01
+What does `cargo check` do, and why use it?	Type-checks without producing a binary; much faster than build	rust ch01
+Why does `println!` end in `!`?	It is a macro, expanded at compile time (it checks the format string)	rust ch01
+What is a function's return value if there is no `return`?	Its last expression, written without a semicolon	rust ch01
+What does `format!` return?	A String, built like println! but not printed	rust ch01
+What does `todo!()` do?	Compiles anywhere and panics with 'not yet implemented' when reached	rust ch01
+Command to run a package's tests	cargo test (add -p name for one package)	rust ch01
+Debug vs release builds	Debug compiles fast, runs slower; --release optimises and goes in target/release	rust ch01

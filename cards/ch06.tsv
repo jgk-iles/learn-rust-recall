@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 6
+Panic vs Result	Panic for bugs; Result for errors that can reasonably happen	rust ch06
+What does `?` do on an Err?	Returns the error from the current function immediately	rust ch06
+How do you turn an Option into a Result?	`.ok_or(error)`	rust ch06
+What does `map_err` do?	Converts the error inside a Result into another error	rust ch06
+What does the thiserror crate generate?	Display (and Error) impls from #[error(...)] attributes	rust ch06
+Library vs application error style	Libraries: precise enums with thiserror. Apps: anyhow or Box<dyn Error>	rust ch06
+Command to add a dependency	cargo add <crate>	rust ch06
+Can `main` return a Result?	Yes: an Err prints the error and exits with failure	rust ch06
+`unwrap` vs `expect`	Both panic on error; expect adds your message explaining why it cannot fail	rust ch06

@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 7
+Default visibility of items in a module	Private: visible in the module and its children only	rust ch07
+What does `mod card;` with a semicolon mean?	The module's contents are in card.rs (or card/mod.rs)	rust ch07
+`crate::` vs `super::`	crate:: starts at the crate root; super:: at the parent module	rust ch07
+What does `pub use` do?	Re-exports an item so users can reach it by a shorter path	rust ch07
+Library crate vs binary crate	Library: src/lib.rs, code for others. Binary: src/main.rs, a program	rust ch07
+What is a Cargo workspace?	Several packages sharing one Cargo.lock and target/ directory	rust ch07
+Unit tests vs integration tests	Unit tests sit beside code and see private items; integration tests in tests/ see only pub API	rust ch07
+What are doc tests?	Code blocks in /// comments, compiled and run by cargo test	rust ch07
+What comes after `--` in `cargo run -p app -- list`?	Arguments passed to your program, not to Cargo	rust ch07

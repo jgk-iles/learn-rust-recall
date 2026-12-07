@@ -1,0 +1,32 @@
+[book]
+title = "Learn Rust by Building Recall"
+description = "Rust from absolute beginner to systems programming and agentic apps, by building a small flashcard app."
+authors = ["Joe", "Claude"]
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["theme/quiet-focus.css"]
+git-repository-url = "https://github.com/jgk-iles/learn-rust-recall"
+edit-url-template = "https://github.com/jgk-iles/learn-rust-recall/edit/main/book/{path}"
+no-section-label = false
+smart-punctuation = true
+mathjax-support = false
+
+[output.html.playground]
+runnable = true
+copyable = true
+editable = true
+line-numbers = false
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+enable = true
