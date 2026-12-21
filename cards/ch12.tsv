@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 12
+What is the command pattern?	Representing each operation as a value that can be stored, logged and reversed	rust ch12
+How do you undo a change?	Apply its inverse: add ↔ delete, edit swaps before and after	rust ch12
+Why invert a change set in reverse order?	Later changes may depend on earlier ones	rust ch12
+What makes a change set atomic?	It applies completely or not at all (roll back on failure)	rust ch12
+Why record who made each change?	So agent edits can be reviewed, trusted or reverted separately	rust ch12
+What do Display and FromStr pair up to give you?	A text form that round-trips: to_string() and parse()	rust ch12
+Why does a new change clear redo?	The undone changes were made against a state that no longer exists	rust ch12
+What is a conflict when applying a change?	The current data is not what the change expected to replace	rust ch12
+How does Recall store a change set?	One row: author, time, message and the changes as JSON	rust ch12

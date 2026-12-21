@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 11
+What does `#[derive(Parser)]` from clap generate?	Argument parsing, help and errors from your struct's fields	rust ch11
+How do you test a clap CLI without a process?	Cli::try_parse_from(["recall", ...])	rust ch11
+clap: positional vs `#[arg(long)]`	A plain field is positional; long makes it --name	rust ch11
+What is an event loop?	Draw, wait for an event, update state, repeat	rust ch11
+Why keep TUI state separate from drawing?	The state machine can be unit tested without a terminal	rust ch11
+What does `ratatui::init()` do?	Enters raw mode and the alternate screen, and restores them on panic	rust ch11
+Immediate-mode UI	Redraw the whole screen from state every frame; no widgets to keep in sync	rust ch11
+Why check `KeyEventKind::Press`?	Some terminals also report releases, which would double each key	rust ch11
+How do you test ratatui drawing?	Render into a TestBackend and inspect its buffer	rust ch11

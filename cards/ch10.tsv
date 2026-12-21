@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 10
+What does `#[derive(Serialize, Deserialize)]` give you?	serde code to convert the type to and from any supported format	rust ch10
+`#[serde(default)]` on a field	Use the field type's Default when the field is missing	rust ch10
+Why use `?1` placeholders in SQL instead of format!?	Values are passed separately, so no SQL injection and no quoting bugs	rust ch10
+What does `query_row(..).optional()` return?	Ok(None) instead of an error when there is no row	rust ch10
+What is a migration?	A numbered, append-only step that upgrades a database schema	rust ch10
+Where does Recall keep its schema version?	In SQLite's PRAGMA user_version	rust ch10
+Why run migrations in a transaction?	If one step fails, none of them are applied	rust ch10
+What does `#[from]` do in a thiserror enum?	Generates From, so ? converts that error into your type	rust ch10
+`rusqlite` feature `bundled`	Compiles SQLite into your program, so no system library is needed	rust ch10

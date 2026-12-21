@@ -1,6 +1,6 @@
 //! Chapter 2: Values, types and functions.
 
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, unused_imports, dead_code)]
 
 /// Percentage of correct answers in a session, from 0.0 to 100.0.
 /// A session with no answers counts as 0%.

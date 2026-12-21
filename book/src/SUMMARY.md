@@ -15,11 +15,11 @@
 
 # Part 2: Building the app
 
-- [Traits and generics]()
-- [Time]()
-- [Persistence]()
-- [A real CLI and TUI]()
-- [Changes with an author]()
+- [Traits and generics](part2/ch08-traits.md)
+- [Time](part2/ch09-time.md)
+- [Persistence](part2/ch10-persistence.md)
+- [A real CLI and TUI](part2/ch11-cli-tui.md)
+- [Changes with an author](part2/ch12-changes.md)
 
 # Part 3: Systems programming
 

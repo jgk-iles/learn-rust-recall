@@ -32,6 +32,6 @@ Recall is a simplified cousin of [Nexti](https://github.com/jgk-iles/nexti), a m
 Each chapter is roughly one evening: read, run the snippets, finish the exercises, add a piece to Recall.
 
 > [!NOTE]
-> Parts 2 to 5 are written one at a time, shaped by how Part 1 goes. Chapters that are not written yet show greyed out in the sidebar.
+> Parts 3 to 5 are written one at a time, shaped by how the earlier parts go. Chapters that are not written yet show greyed out in the sidebar.
 
 Ready? Start with [How to use this book](how-to-use.md).

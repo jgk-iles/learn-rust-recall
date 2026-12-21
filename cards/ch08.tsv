@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 8
+What is a trait?	A set of methods a type promises to provide, like an interface	rust ch08
+Static vs dynamic dispatch	Generics (T: Trait, impl Trait) are resolved at compile time; dyn Trait looks the method up at runtime	rust ch08
+`fn f(x: impl Display)` is short for…	fn f<T: Display>(x: T)	rust ch08
+When do you need `Box<dyn Trait>`?	To store values of different types that share a trait, e.g. in one Vec	rust ch08
+What is a default method?	A trait method with a body; implementors get it unless they override it	rust ch08
+Which trait does `{}` use? And `{:?}`?	Display for {}; Debug for {:?}	rust ch08
+What do you get for free by implementing `From<A> for B`?	Into<B> for A, and ? can convert errors with it	rust ch08
+What does a `where` clause do?	Lists trait bounds after the signature, for readability	rust ch08
+The orphan rule	You can implement a trait for a type only if your crate owns the trait or the type	rust ch08

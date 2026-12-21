@@ -3,7 +3,7 @@
 //! Your first functions. Each one returns a value; the tests at the bottom
 //! of this file check them. Run `cargo test -p ch01` until it is green.
 
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, unused_imports, dead_code)]
 
 /// The first thing Recall ever says.
 pub fn greeting() -> String {

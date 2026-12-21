@@ -1,6 +1,6 @@
 //! Chapter 5: Collections and iterators.
 
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, unused_imports, dead_code)]
 
 use std::collections::HashMap;
 

@@ -4,7 +4,7 @@
 //! optional third column of space-separated tags. Blank lines and lines
 //! starting with `#` are skipped.
 
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, unused_imports, dead_code)]
 
 use thiserror::Error;
 
