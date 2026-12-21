@@ -3,7 +3,7 @@
 //! Pay attention to each signature: who owns the data going in, and who
 //! owns what comes out?
 
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, unused_imports, dead_code)]
 
 /// Borrow a string and return a new, owned, upper-case copy.
 pub fn shout(text: &str) -> String {

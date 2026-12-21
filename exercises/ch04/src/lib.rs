@@ -1,6 +1,6 @@
 //! Chapter 4: Structs, enums and match.
 
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, unused_imports, dead_code)]
 
 /// One flashcard.
 #[derive(Debug, Clone, PartialEq)]

@@ -30,3 +30,6 @@ level = 1
 
 [output.html.search]
 enable = true
+
+[rust]
+edition = "2024"

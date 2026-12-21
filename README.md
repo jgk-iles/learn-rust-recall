@@ -14,8 +14,9 @@ mdbook serve book --open
 Then work through each chapter:
 
 ```console
-cargo test -p ch01                              # exercises, until green
-cargo run -p recall-cli -- study cards/ch01.tsv # study the chapter's flashcards
+cargo test -p ch01                             # exercises, until green
+cargo run -p recall-cli -- import cards/*.tsv  # load the flashcards into recall.db
+cargo run -p recall-cli -- study ch01 --tui    # study what is due
 ```
 
 ## Hosting
@@ -35,11 +36,11 @@ The book is deployed to Vercel on every push to `main` (`vercel.json` downloads 
 
 ## Status
 
-Part 1 (Rust foundations, chapters 1 to 7) is written. Parts 2 to 5 follow, one part at a time.
+Parts 1 and 2 (Rust foundations and Building the app, chapters 1 to 12) are written. Parts 3 to 5 follow, one part at a time.
 
 ## For contributors (and agents)
 
-- Edit solutions, not exercises. Mark the part learners write with `// ✂ hint` ... `// ✂ end`, then run `tools/make_exercises.py`. Chapters without markers (like 07) have hand-written starters.
+- Edit solutions, not exercises. Mark the part learners write with `// ✂ hint` ... `// ✂ end`, then run `tools/make_exercises.py`. Files without markers (chapter 07, and `lib.rs` and `cli.rs` in chapter 11) are copied or written by hand.
 - Every `rust` block in the book is compiled by `mdbook test book`. Mark deliberate errors `compile_fail`, panics `should_panic`, and fragments that need outside crates `ignore`.
 - Before a PR: `cargo fmt --all`, `cargo clippy --workspace --all-targets --exclude 'ch??' -- -D warnings`, `cargo test --workspace --exclude 'ch??'`, `mdbook test book`.
 

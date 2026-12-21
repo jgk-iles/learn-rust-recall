@@ -1,5 +1,9 @@
+use std::fmt;
+
+use serde::{Deserialize, Serialize};
+
 /// One flashcard.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Card {
     pub front: String,
     pub back: String,
@@ -23,7 +27,7 @@ impl Card {
 }
 
 /// How well you remembered a card.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Rating {
     Again,
     Hard,
@@ -49,6 +53,11 @@ impl Rating {
         !matches!(self, Rating::Again)
     }
 
+    /// 1 for Again up to 4 for Easy: the number FSRS's formulas use.
+    pub fn grade(self) -> u8 {
+        self as u8 + 1
+    }
+
     pub fn label(self) -> &'static str {
         match self {
             Rating::Again => "Again",
@@ -56,6 +65,18 @@ impl Rating {
             Rating::Good => "Good",
             Rating::Easy => "Easy",
         }
+    }
+}
+
+impl fmt::Display for Card {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}  ->  {}", self.front, self.back)
+    }
+}
+
+impl fmt::Display for Rating {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.label())
     }
 }
 
@@ -70,5 +91,12 @@ mod tests {
             assert_eq!(Rating::from_key(key), Some(*r));
         }
         assert_eq!(Rating::from_key('5'), None);
+    }
+
+    #[test]
+    fn displays() {
+        assert_eq!(Card::new("hola", "hello").to_string(), "hola  ->  hello");
+        assert_eq!(format!("{}", Rating::Good), "Good");
+        assert_eq!(Rating::Easy.grade(), 4);
     }
 }

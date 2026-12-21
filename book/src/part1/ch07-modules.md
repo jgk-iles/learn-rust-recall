@@ -234,6 +234,8 @@ The reference version in `recall/` writes the loop against any reader and writer
 cargo run -p recall-cli -- study cards/ch07.tsv
 ```
 
+(The reference in `recall/` has since moved on to the end of Part 2 and keeps cards in a database. To study with it, run `cargo run -p recall-cli -- import cards/ch07.tsv` once, then `cargo run -p recall-cli -- study ch07`.)
+
 That is the end of Part 1. You have a working, tested Rust program with a library, a binary, a file format and an interactive loop.
 
 </div>

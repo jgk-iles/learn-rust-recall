@@ -36,10 +36,11 @@ Then you add the chapter's piece to Recall. The reference version lives in `reca
 
 **Remember**
 
-Each chapter ships a `cards/chNN.tsv` file of flashcards about what you just learned. From Chapter 7 onwards you can study them with your own Recall:
+Each chapter ships a `cards/chNN.tsv` file of flashcards about what you just learned. From Chapter 7 onwards you can study them with your own Recall. With the reference Recall as of Part 2, import them once and study what is due each day:
 
 ```console
-cargo run -p recall-cli -- study cards/ch03.tsv
+cargo run -p recall-cli -- import cards/*.tsv
+cargo run -p recall-cli -- study ch03
 ```
 
 Yes, you will use the app you are building to learn the language you are building it in.

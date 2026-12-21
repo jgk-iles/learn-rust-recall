@@ -1,0 +1,10 @@
+# Learn Rust by Building Recall, chapter 9
+`Instant` vs `SystemTime`	Instant is monotonic, for measuring; SystemTime is wall-clock time, for dates	rust ch09
+What is a Unix timestamp?	Seconds since 1970-01-01T00:00:00 UTC	rust ch09
+Why inject a Clock instead of calling now()?	So tests can choose the time and get repeatable results	rust ch09
+What is a `Cell<T>` for?	Changing a Copy value through a shared & reference (interior mutability)	rust ch09
+FSRS stability	Days until the chance of recall falls to 90%	rust ch09
+FSRS difficulty	How hard a card is to make stick, from 1 to 10	rust ch09
+FSRS retrievability	The chance you can recall a card right now: (1 + 19/81 · t/S)^-0.5	rust ch09
+Why compare floats with a tolerance?	Floating-point arithmetic rounds, so exact == often fails	rust ch09
+`f64::powf`, `exp`, `clamp`	x^y, e^x, and limit to a range	rust ch09

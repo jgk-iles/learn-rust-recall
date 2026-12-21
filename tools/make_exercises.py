@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 START = re.compile(r"^(\s*)// ✂ (?!end\b)(.*)$")
 END = re.compile(r"^\s*// ✂ end\s*$")
-HEADER = "#![allow(unused_variables, unused_mut, dead_code)]\n"
+HEADER = "#![allow(unused_variables, unused_mut, unused_imports, dead_code)]\n"
 
 
 def convert(text: str) -> str:
@@ -35,6 +35,8 @@ def convert(text: str) -> str:
         if m:
             indent, hint = m.groups()
             hint = hint.strip().replace("\\", "\\\\").replace('"', '\\"')
+            # todo!() treats its message as a format string.
+            hint = hint.replace("{", "{{").replace("}", "}}")
             out.append(f'{indent}todo!("{hint}")\n')
             in_block = True
         else:
